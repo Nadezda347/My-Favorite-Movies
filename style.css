@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+body{
+    width: 100%;
+}
+
 body, header, .logo, .slogo, .search, main, .add, .z{
     display: flex;
 }
@@ -14,15 +18,16 @@ body, .add{
 }
 
 header{
-    height: 13vh;
     width: 100%;
+    height: 13vh;
     border-bottom: 4px solid #925eb4;
-    gap: 100px;
+    white-space: nowrap;
 }
 
 .logo{
     color: #925eb4;
     font-size: 90px;
+    justify-content: space-between;
     align-items: center;
     margin-left: 50px;
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -32,10 +37,11 @@ header{
 .slogo{
     color: #925eb4;
     font-size: 25px;
-    align-items: end;
     margin-bottom: 30px;
     margin-left: 45%;
     font-family: Georgia, 'Times New Roman', Times, serif;
+    justify-content: space-between;
+    align-items: end;
 }
 
 .search{
@@ -63,12 +69,11 @@ header{
 }
 
 .search input[type="button"]{
-    width: 3vw;
+    width: 5vw;
 }
 
 main{
     width: 100%;
-    height: 60%;
 }
 
 .z{
@@ -81,7 +86,7 @@ main{
     color: #ece2f1;
     padding: 25px;
     display: grid;
-    gap: 19px;
+    gap: 20px;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(2, 1fr);
 }
@@ -114,9 +119,10 @@ h2, .error{
 }
 
 .add{
-    height: 40%;
+    height: 50%;
     gap: 5px;
-    justify-content: center;
+    padding-right: 80px;
+
 }
 
 .add input[id="title"], .add input[id="genre"], select[id="status"], .add input[id="addBtn"]{
@@ -137,3 +143,107 @@ input::placeholder{
     color: rgb(1, 2, 22);
 }
 
+
+@media(max-width: 2000px){
+
+    header{
+        gap: 30px;
+        height: 10vh;
+    }
+    
+
+    .logo{
+        font-size: 60px;
+    }
+
+    .slogo{
+        margin-left: 45%;
+        font-size: 20px;
+    }
+
+    .search input[id="searchInput"], .search input[id="genreInput"], .search input[type="button"], select{
+        height: 2vh;
+        font-size: 12px;
+    }
+
+    .search input[id="searchInput"], .search input[id="genreInput"], select {
+        width: 15vw;
+    }
+
+    .search input[type="button"]{
+        width: 8vw;
+    }
+
+    main{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .add input[id="title"], .add input[id="genre"], select[id="status"], .add input[id="addBtn"]{
+        width: 30vw;
+    }
+
+    .films{
+        width: 100%;
+    }
+
+    .film {
+        width: 100%;
+        height: 100%;
+    }
+    .add{
+        gap: 5px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 1700px) {
+    .slogo{
+         margin-left: 35%;
+    }
+           
+}
+
+@media(max-width: 1080px){
+
+    header{
+        gap: 30px;
+        height: 6vh;
+    }
+    
+    .logo{
+        font-size: 45px;
+    }
+
+    .slogo{
+        margin-left: 10%;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .search input[id="searchInput"], .search input[id="genreInput"], .search input[type="button"], select{
+        height: 2vh;
+        font-size: 12px;
+    }
+
+
+    .film {
+        width: 100%;
+        height: 100%;
+        font-size: 15px;
+    }
+
+    .film button {
+        font-size: 12px;
+    }
+
+    h2{
+        font-size: 25px;
+    }
+
+    .add input[id="title"], .add input[id="genre"], select[id="status"], .add input[id="addBtn"]{
+        height: 2vh;
+        width: 50vw;
+    }
+    
+}
