@@ -19,4 +19,4 @@ JavaScript ES6+
 
 # Ссылки
 Сайт: https://nadezda347.github.io/My-Favorite-Movies/
-Репозиторий:
+Репозиторий: https://github.com/Nadezda347/My-Favorite-Movies.git
