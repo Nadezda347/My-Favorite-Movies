@@ -62,3 +62,60 @@ function renderFilms(list){
 }
 
 renderFilms(filmList);
+
+searchInput.addEventListener('input', () =>{
+    const STextInput = searchInput.value.toLowerCase().trim();
+
+    if(STextInput === ""){
+        renderFilms(filmList);
+        return;
+    }
+
+    const search = filmList.filter(film => {
+        const titleSearch = film.title.toLowerCase().trim().includes(STextInput);
+        return titleSearch;
+    })
+
+    renderFilms(search);
+});
+
+genreInput.addEventListener('input', () =>{
+    const GTextInput = genreInput.value.toLowerCase().trim();
+
+    if(GTextInput === ""){
+        renderFilms(filmList);
+        return;
+    }
+
+    const gen = filmList.filter(film => {
+        const genreSearch = film.genre.toLowerCase().trim().includes(GTextInput);
+        return genreSearch;
+    })
+
+    renderFilms(gen);
+});
+
+statusFilter.addEventListener('change', () => {
+    const select = statusFilter.value;
+    
+    const statuses = {
+        futureFilter: 'Хочу посмотреть',
+        simpleFilter: 'Смотрю',
+        pastFilter: 'Просмотрено'
+    };
+
+    const Status = statuses[select];
+
+    const filter = filmList.filter(film => film.status === Status);
+    
+    renderFilms(filter);
+});
+
+resetBtn.addEventListener('click', () => {
+    searchInput.value = "";
+    genreInput.value = "";
+    statusFilter.selectedIndex = 0;
+    sorty.selectedIndex = 0;
+
+    renderFilms(filmList);
+});
