@@ -11,13 +11,16 @@ let statusSelect = document.querySelector("#status");
 let ratingInput = document.querySelector("#rating");
 let addBtn = document.querySelector("#addBtn");
 
-let filmList = [
+let filmList = JSON.parse(localStorage.getItem('filmList')) || [
     {id:1, title: "Сверхъестественное", genre: "Мистика", status: "Смотрю", rating: null},
     {id:2, title: "Побег от Фрибус", genre: "Ужасы", status: "Просмотрено", rating: 4},
     {id:3, title: "Последний выживший", genre: "Боевик", status: "Смотрю", rating: null},
     {id:4, title: "Игра престолов", genre: "Фэнтези", status: "Хочу посмотреть", rating: null}
 ];
 
+function saveToLocalStorage() {
+    localStorage.setItem('filmList', JSON.stringify(filmList));
+}
 
 function renderFilms(list){
     films.innerHTML = "";
@@ -117,5 +120,41 @@ resetBtn.addEventListener('click', () => {
     statusFilter.selectedIndex = 0;
     sorty.selectedIndex = 0;
 
+    renderFilms(filmList);
+});
+
+addBtn.addEventListener('click', () => {
+
+    const newTitle = title.value.trim();
+    const newGenre = genre.value.trim();
+    const select = statusSelect.value;
+    
+    const statuses = {
+        'future': 'Хочу посмотреть',
+        'simple': 'Смотрю',
+        'past': 'Просмотрено'
+    };
+
+    const newStatus = statuses[select];
+
+    if(newTitle === "" || newGenre === ""){
+        error.textContent = "Заполните все поля!";
+        return;
+    }
+    error.textContent = "";
+
+    const newFilm = {
+        id:Date.now(), 
+        title: newTitle, 
+        genre: newGenre, 
+        status: newStatus
+    };
+
+    filmList.push(newFilm);
+    title.value = "";
+    genre.value = "";
+    statusSelect.value = "future";
+
+    saveToLocalStorage();
     renderFilms(filmList);
 });
