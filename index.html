@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+    <title>My Favorite Movies</title>
+</head>
+<body>
+    <header>
+        <div class="logo">My Favorite Movies</div>
+        <div class="slogo">"Ваш личный кинозал"</div>
+    </header>
+    
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Введите название фильма...">
+        <input type="text" id="genreInput" placeholder="Введите жанр фильма...">
+        <select name="" id="statusFilter">
+            <option value="futureFilter" id="countFuture">Хочу посмотреть</option>
+            <option value="simpleFilter" id="countSimple">Смотрю</option>
+            <option value="pastFilter" id="countPast">Просмотрено</option>
+        </select>
+        <select name="" id="sorty">
+            <option value="nameSort">Сортировка по назваию</option>
+            <option value="ratingSort">Сортировка по рейтингу</option>
+            <option value="dateSort">Сортировка по дате</option>
+        </select>
+        <input type="button" id="resetBtn" value="Сбросить все фильтры">
+    </div>
+        <div class="z">
+            <h2>Мои фильмы</h2>
+        </div>
+    <main>
+        <div class="films">
+        </div>
+        <div class="error"></div>
+        <div class="add">
+            <h2>Добавить фильм </h2>
+            <input type="text" id="title" placeholder="Название" >
+            <input type="text" id="genre" placeholder="Жанр" >
+            <select name="" id="status">
+                <option value="future">Хочу посмотреть</option>
+                <option value="simple">Смотрю</option>
+                <option value="past">Просмотрено</option>
+            </select>
+            <input type="number" id="rating" placeholder="Добавьте рейтинг" min="1" max="5" style="display: none;">
+            <input type="button" id="addBtn" value="Добавить">
+        </div>
+    </main>
+</body>
+</html>

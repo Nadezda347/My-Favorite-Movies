@@ -1,0 +1,119 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body, header, .logo, .slogo, .search, main, .add, .z{
+    display: flex;
+}
+
+body, .add{
+    flex-direction: column;
+    background-color: rgb(1, 2, 22);
+}
+
+header{
+    height: 13vh;
+    width: 100%;
+    border-bottom: 4px solid #925eb4;
+    gap: 100px;
+}
+
+.logo{
+    color: #925eb4;
+    font-size: 90px;
+    align-items: center;
+    margin-left: 50px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 600;
+}
+
+.slogo{
+    color: #925eb4;
+    font-size: 25px;
+    align-items: end;
+    margin-bottom: 30px;
+    margin-left: 45%;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.search{
+    width: 100%;
+    height: 5vh;
+    padding: 20px;
+    align-items: center;
+    gap: 5px;
+}
+
+.search input[id="searchInput"], .search input[id="genreInput"], .search input[type="button"], select{
+    font-size: 15px;
+    height: 2vh;
+    background-color: #ece2f1;
+    border: 2px solid rgb(1, 2, 22);
+    color: rgb(1, 2, 22);
+}
+
+.search input[id="searchInput"] {
+    width: 11vw;
+}
+
+.search input[id="genreInput"], select{
+    width: 8vw;
+}
+
+.search input[type="button"]{
+    width: 3vw;
+}
+
+main{
+    width: 100%;
+    height: 60%;
+}
+
+.z{
+    justify-content: center;
+}
+
+.films{
+    width: 70%;
+    height: 60%;
+    color: #ece2f1;
+    padding: 25px;
+    display: grid;
+    gap: 19px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+
+h2, .error{
+  color: #ece2f1; 
+  margin: auto;
+  font-size: 35px; 
+}
+
+.add{
+    height: 40%;
+    gap: 5px;
+    justify-content: center;
+}
+
+.add input[id="title"], .add input[id="genre"], select[id="status"], .add input[id="addBtn"]{
+    width: 18vw;
+    height: 30px;
+    font-size: 15px;
+    background-color: #ece2f1;
+    border: 2px solid rgb(1, 2, 22);
+    color: rgb(1, 2, 22);
+}
+
+.add input[id="addBtn"]{
+    height: 27px;
+}
+
+input::placeholder{
+    padding: 3px;
+    color: rgb(1, 2, 22);
+}
+
