@@ -123,11 +123,82 @@ resetBtn.addEventListener('click', () => {
     renderFilms(filmList);
 });
 
-addBtn.addEventListener('click', () => {
+let editingId = null;
+
+function editfilm(id){
+    const film = filmList.find(f => f.id === id);
+    if(!film) return;
+
+    editingId = id; 
+
+    title.value = film.title;
+    genre.value = film.genre;
+    
+    const statuses = {
+        'Хочу посмотреть': 'future',
+        'Смотрю': 'simple',
+        'Просмотрено': 'past'
+    };
+    statusSelect.value = statuses[film.status];
+
+    addBtn.value = "Сохранить";
+}
+
+function saveFilm(){
+    if (!editingId) return;
+
+    const film = filmList.find(f => f.id === editingId);
+    if(!film) return;
 
     const newTitle = title.value.trim();
     const newGenre = genre.value.trim();
     const select = statusSelect.value;
+
+    const statuses = {
+        'future': 'Хочу посмотреть',
+        'simple': 'Смотрю',
+        'past': 'Просмотрено'
+    };
+
+    if (newTitle === "" || newGenre === "") {
+        error.textContent = "Заполните все поля!";
+        return;
+    }
+
+    film.title = newTitle;
+    film.genre = newGenre;
+    film.status = statuses[select];
+    
+
+    title.value = "";
+    genre.value = "";
+    statusSelect.value = "future";
+    addBtn.value = "Добавить";
+    editingId = null;
+
+    saveToLocalStorage();
+    renderFilms(filmList);
+}
+
+function deletefilm(id){
+    const mess = confirm("Удалить этот фильм?");
+    if (mess) { 
+        filmList = filmList.filter(f => f.id !== id);
+        saveToLocalStorage();
+        renderFilms(filmList);
+    }
+}
+
+
+addBtn.addEventListener('click', () => {
+    if (editingId) {
+        saveFilm();
+        return;
+    }
+    const newTitle = title.value.trim();
+    const newGenre = genre.value.trim();
+    const select = statusSelect.value;
+
     
     const statuses = {
         'future': 'Хочу посмотреть',
@@ -147,13 +218,14 @@ addBtn.addEventListener('click', () => {
         id:Date.now(), 
         title: newTitle, 
         genre: newGenre, 
-        status: newStatus
+        status: newStatus,
     };
 
     filmList.push(newFilm);
     title.value = "";
     genre.value = "";
     statusSelect.value = "future";
+    addBtn.value = "Добавить";
 
     saveToLocalStorage();
     renderFilms(filmList);
