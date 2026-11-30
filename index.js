@@ -22,8 +22,32 @@ function saveToLocalStorage() {
     localStorage.setItem('filmList', JSON.stringify(filmList));
 }
 
+function statusCounts() {
+    const futureCount = filmList.filter(f => f.status === "Хочу посмотреть").length;
+    const simpleCount = filmList.filter(f => f.status === "Смотрю").length;
+    const pastCount = filmList.filter(f => f.status === "Просмотрено").length;
+
+    document.querySelector("#countFuture").textContent = `Хочу посмотреть (${futureCount})`;
+    document.querySelector("#countSimple").textContent = `Смотрю (${simpleCount})`;
+    document.querySelector("#countPast").textContent = `Просмотрено (${pastCount})`;
+}
+
+function getStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+            stars += '★';
+        } else {
+            stars += '☆';
+        }
+    }
+    return stars;
+}
+
 function renderFilms(list){
     films.innerHTML = "";
+
+    statusCounts(); 
 
     if (!list || list.length === 0) {
         error.textContent = "Фильм не найден";
@@ -44,6 +68,11 @@ function renderFilms(list){
         let status = document.createElement('p');
         status.textContent = "Статус: " + film.status;
 
+        if (film.status === "Просмотрено" && film.rating) {
+            let rating = document.createElement('p');
+            rating.textContent = "Рейтинг: " + getStars(film.rating);
+            divFilm.appendChild(rating);
+        }
 
         let deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Удалить";
@@ -64,7 +93,87 @@ function renderFilms(list){
     });
 }
 
-renderFilms(filmList);
+let editingId = null;
+
+function editfilm(id){
+    const film = filmList.find(f => f.id === id);
+    if(!film) return;
+
+    editingId = id; 
+
+    title.value = film.title;
+    genre.value = film.genre;
+    
+    const statuses = {
+        'Хочу посмотреть': 'future',
+        'Смотрю': 'simple',
+        'Просмотрено': 'past'
+    };
+    statusSelect.value = statuses[film.status];
+
+    if (film.status === "Просмотрено") {
+        ratingInput.style.display = "block";
+        ratingInput.value = film.rating || "";
+    } else {
+        ratingInput.style.display = "none";
+        ratingInput.value = "";
+    }
+
+    addBtn.value = "Сохранить";
+}
+
+function saveFilm(){
+    if (!editingId) return;
+
+    const film = filmList.find(f => f.id === editingId);
+    if(!film) return;
+
+    const newTitle = title.value.trim();
+    const newGenre = genre.value.trim();
+    const select = statusSelect.value;
+    const newRating = ratingInput.value ? parseInt(ratingInput.value) : null;
+
+    const statuses = {
+        'future': 'Хочу посмотреть',
+        'simple': 'Смотрю',
+        'past': 'Просмотрено'
+    };
+
+    if (newTitle === "" || newGenre === "") {
+        error.textContent = "Заполните все поля!";
+        return;
+    }
+
+    film.title = newTitle;
+    film.genre = newGenre;
+    film.status = statuses[select];
+    
+    if (statuses[select] === "Просмотрено") {
+        film.rating = newRating;
+    } else {
+        film.rating = null;
+    }
+
+    title.value = "";
+    genre.value = "";
+    statusSelect.value = "future";
+    ratingInput.value = "";
+    ratingInput.style.display = "none";
+    addBtn.value = "Добавить";
+    editingId = null;
+
+    saveToLocalStorage();
+    renderFilms(filmList);
+}
+
+function deletefilm(id){
+    const mess = confirm("Удалить этот фильм?");
+    if (mess) { 
+        filmList = filmList.filter(f => f.id !== id);
+        saveToLocalStorage();
+        renderFilms(filmList);
+    }
+}
 
 searchInput.addEventListener('input', () =>{
     const STextInput = searchInput.value.toLowerCase().trim();
@@ -98,6 +207,7 @@ genreInput.addEventListener('input', () =>{
     renderFilms(gen);
 });
 
+
 statusFilter.addEventListener('change', () => {
     const select = statusFilter.value;
     
@@ -114,6 +224,40 @@ statusFilter.addEventListener('change', () => {
     renderFilms(filter);
 });
 
+statusSelect.addEventListener('change', () => {
+    if (statusSelect.value === "past") {
+        ratingInput.style.display = "block"; 
+    } else {
+        ratingInput.style.display = "none"; 
+        ratingInput.value = ""; 
+    }
+});
+
+function sortFilms(type) {
+    filmList.sort((a, b) => {
+        if (type === "nameSort") {
+            return a.title.localeCompare(b.title);
+        } 
+        else if (type === "ratingSort") {
+            const ratA = a.rating || 0;
+            const ratB = b.rating || 0;
+            return ratB - ratA;
+        } 
+        else if (type === "dateSort") {
+            return b.id - a.id;
+        }
+        return 0;
+    });
+
+    renderFilms(filmList);
+}
+
+if (sorty) {
+    sorty.addEventListener('change', () => {
+        sortFilms(sorty.value);
+    });
+}
+
 resetBtn.addEventListener('click', () => {
     searchInput.value = "";
     genreInput.value = "";
@@ -122,72 +266,6 @@ resetBtn.addEventListener('click', () => {
 
     renderFilms(filmList);
 });
-
-let editingId = null;
-
-function editfilm(id){
-    const film = filmList.find(f => f.id === id);
-    if(!film) return;
-
-    editingId = id; 
-
-    title.value = film.title;
-    genre.value = film.genre;
-    
-    const statuses = {
-        'Хочу посмотреть': 'future',
-        'Смотрю': 'simple',
-        'Просмотрено': 'past'
-    };
-    statusSelect.value = statuses[film.status];
-
-    addBtn.value = "Сохранить";
-}
-
-function saveFilm(){
-    if (!editingId) return;
-
-    const film = filmList.find(f => f.id === editingId);
-    if(!film) return;
-
-    const newTitle = title.value.trim();
-    const newGenre = genre.value.trim();
-    const select = statusSelect.value;
-
-    const statuses = {
-        'future': 'Хочу посмотреть',
-        'simple': 'Смотрю',
-        'past': 'Просмотрено'
-    };
-
-    if (newTitle === "" || newGenre === "") {
-        error.textContent = "Заполните все поля!";
-        return;
-    }
-
-    film.title = newTitle;
-    film.genre = newGenre;
-    film.status = statuses[select];
-    
-
-    title.value = "";
-    genre.value = "";
-    statusSelect.value = "future";
-    addBtn.value = "Добавить";
-    editingId = null;
-
-    saveToLocalStorage();
-    renderFilms(filmList);
-}
-
-function deletefilm(id){
-    const mess = confirm("Удалить этот фильм?");
-    if (mess) { 
-        filmList = filmList.filter(f => f.id !== id);
-        saveToLocalStorage();
-        renderFilms(filmList);
-    }
-}
 
 
 addBtn.addEventListener('click', () => {
@@ -198,7 +276,7 @@ addBtn.addEventListener('click', () => {
     const newTitle = title.value.trim();
     const newGenre = genre.value.trim();
     const select = statusSelect.value;
-
+    const newRating = ratingInput.value ? parseInt(ratingInput.value) : null;
     
     const statuses = {
         'future': 'Хочу посмотреть',
@@ -219,14 +297,21 @@ addBtn.addEventListener('click', () => {
         title: newTitle, 
         genre: newGenre, 
         status: newStatus,
+        rating: newStatus === "Просмотрено" ? newRating : null
     };
 
     filmList.push(newFilm);
     title.value = "";
     genre.value = "";
     statusSelect.value = "future";
+    ratingInput.value = "";
+    ratingInput.style.display = "none";
     addBtn.value = "Добавить";
 
     saveToLocalStorage();
     renderFilms(filmList);
 });
+
+renderFilms(filmList);
+
+renderFilms(filmList);
